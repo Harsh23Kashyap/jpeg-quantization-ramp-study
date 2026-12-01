@@ -1,0 +1,6 @@
+{"name": "q50", "top1": 0.561, "cr_aggregate": 22.98300516396463, "seconds": 420.32}
+{"name": "ramp", "top1": 0.5675, "cr_aggregate": 22.973137495498403, "seconds": 473.241}
+{"name": "winner", "top1": 0.5585, "cr_aggregate": 23.482564076706144, "seconds": 477.976}
+{"name": "shuffled_ramp", "top1": 0.4945, "cr_aggregate": 21.452163448172698, "seconds": 480.782}
+{"name": "q55", "top1": 0.567, "cr_aggregate": 21.666361120132265, "seconds": 485.628}
+{"name": "q60", "top1": 0.5755, "cr_aggregate": 20.231631443975942, "seconds": 474.439}

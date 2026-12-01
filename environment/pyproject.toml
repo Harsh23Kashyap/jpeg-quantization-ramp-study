@@ -1,0 +1,17 @@
+[project]
+name = "jpeg-qtable-resnet50"
+version = "0.1.0"
+description = "CPU reimplementation of JPEG quantization table search scored by ResNet50 top-1"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "pillow==12.3.0",
+    "torch",
+    "torchvision",
+    "safetensors",
+    "pytest==9.2.0",
+]
+
+[tool.uv]
+package = false

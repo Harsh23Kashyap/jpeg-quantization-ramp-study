@@ -1,0 +1,20 @@
+{
+  "base": "/site/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["jpeg-tables-prefs"],
+  "steps": [
+    {"name": "select the sorted winner", "actions": [{"click": "[data-table=winner]"}], "expect": [{"text": ["#evidence-top1", "1,117 of 2,000"]}, {"text": ["#compare-result", "-0.0295"]}]},
+    {"name": "compare the winner with the ramp", "actions": [{"select": ["#compare", "ramp"]}], "expect": [{"text": ["#compare-result", "\\+0.0226"]}, {"text": ["#compare-result", "2.2%"]}]},
+    {"name": "select the shuffled ramp against quality 55", "actions": [{"click": "[data-table=shuffled_ramp]"}, {"select": ["#compare", "q55"]}], "expect": [{"text": ["#compare-result", "7.38"]}, {"text": ["#evidence-top1", "989 of 2,000"]}]},
+    {"name": "unregistered pair says so", "actions": [{"click": "[data-table=q60]"}, {"select": ["#compare", "winner"]}], "expect": [{"text": ["#compare-result", "No paired test was registered"]}]},
+    {"name": "trace the scan and pause", "actions": [{"click": "#play"}, {"wait": 400}, {"click": "#play"}], "expect": [{"text": ["#playstate", "paused"]}]},
+    {"name": "open methods", "actions": [{"click": "#d-methods summary"}], "expect": [{"visible": "#d-methods p"}]},
+    {"name": "open evidence list", "actions": [{"click": "#d-evidence summary"}], "expect": [{"count": [".claim-list li", 16]}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"text": ["#playstate", "reduced motion"]}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"before": [{"click": "[data-table=ramp]"}, {"select": ["#compare", "q50"]}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

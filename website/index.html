@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Sorted JPEG tables and one fixed ramp: an independent study</title>
+  <meta name="description" content="An independent check of Optimizing JPEG Quantization for Classification Networks: does one fixed ramp table, the average shape of sorted random tables, beat standard JPEG quality 50 for ResNet50 on held-out images?">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <p class="wordmark">Quantization table study</p>
+      <p class="masthead-meta">Independent study of Li, De Sa and Sampson, <a href="https://arxiv.org/abs/2003.02874v1">arXiv 2003.02874v1</a></p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="lead wrap" aria-labelledby="question">
+      <div class="lead-text">
+        <p class="label">Question</p>
+        <h1 id="question">Is the gain from sorted JPEG tables explained by their average shape?</h1>
+        <div class="lead-block">
+          <h2 class="setting">What the paper showed (ResNet50, ImageNetV2 rebuilt from Flickr originals)</h2>
+          <p>Quantization tables whose 64 step sizes are drawn at random and sorted along the zig-zag scan did better for a classifier than standard JPEG at the same file size. Near compression rate 22, 48 of 52 sorted tables were at least as good as quality 50 (Fig. 3), and one sorted table gained 0.91 points of top-1 on held-out images (Table 1).</p>
+        </div>
+        <div class="lead-block">
+          <h2 class="setting">Our extension (2,000 held-out ImageNetV2 images, ResNet50)</h2>
+          <p>We replaced the search with one fixed table: a straight ramp along the zig-zag scan, the average shape of a sorted table. Against quality 50 at the same rate, the ramp's mean true-class log-probability differed by <span class="num">-0.0069</span> nats, 95% interval [-0.0300, 0.0161]. The registered target, a lower bound above 0, was missed; the registered outcome is no gain from shape, the ramp equivalent to quality 50.</p>
+          <p class="control">Control: standard quality 50 got <span class="num">1,122 of 2,000</span> images right (top-1) at rate 22.98. The ramp got <span class="num">1,135 of 2,000</span> at rate 22.97.</p>
+        </div>
+        <p class="actions"><a class="button" href="#bench">Open the table bench</a> <a class="text-link" href="#study">Read our results</a></p>
+      </div>
+      <figure class="lead-figure" aria-labelledby="hero-caption">
+        <div id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</div>
+        <div id="error" class="error" hidden>
+          <p>The saved results (data.json) could not be loaded, so the tables and the bench cannot be drawn. The text on this page does not depend on that file.</p>
+          <button id="retry" type="button" class="button">Retry</button>
+        </div>
+        <div class="grid-frame">
+          <p class="axis-note axis-top">Low frequencies</p>
+          <div id="hero-grid" class="grid-box"></div>
+          <p class="axis-note axis-bottom">High frequencies</p>
+        </div>
+        <figcaption id="hero-caption">Saved example: the ramp table, its 64 step sizes rising along the zig-zag scan (darker cell, coarser step). It got 1,135 of the 2,000 held-out images right at compression rate 22.97.</figcaption>
+      </figure>
+    </section>
+
+    <div class="halves wrap">
+      <section id="paper" class="half paper-half" aria-labelledby="paper-title">
+        <p class="label">The paper</p>
+        <h2 id="paper-title">Li, De Sa and Sampson, ReCoML 2020</h2>
+        <h3>What it set out to do</h3>
+        <p>JPEG's standard quantization table was tuned for human eyes. The paper asks whether other tables give a vision network, ResNet50, higher top-1 accuracy at the same compression rate.</p>
+        <h3>Method in plain terms</h3>
+        <p>Draw 64 random step sizes, sort them, and lay them along the zig-zag scan, so the smallest steps go to the lowest frequencies. Compress a tuning set with each table, measure accuracy and compression rate, and compare with standard JPEG across quality settings. The images are ImageNetV2 rebuilt from the Flickr originals, so they carry no earlier JPEG compression.</p>
+        <h3>Paper's result (4,000 sorted tables, its own tuning and held-out sets)</h3>
+        <p>Near compression rate 22, 48 of 52 sorted tables were at least as good as quality 50 (Fig. 3). One sorted table, checked on held-out images, gained 0.91 points of top-1 over quality 50 (Table 1).</p>
+      </section>
+
+      <section id="study" class="half study-half" aria-labelledby="study-title">
+        <p class="label">Our study</p>
+        <h2 id="study-title">Our runs on hosted ImageNetV2 images</h2>
+        <p>The authors released no code, so the pipeline is a reimplementation: Pillow JPEG with custom tables and torchvision's ResNet50. The plan was sealed before the run, with no amendments.</p>
+
+        <h3>Reproduction check (100 development images, hosted ImageNetV2)</h3>
+        <p>The reimplementation was within tolerance on 4 of 4 conditions stated before the run: 3 of 3 uniform random tables fell below the standard curve, and quality 50 got 63 of 100 right at rate 22.05. <span class="cite">C12</span></p>
+
+        <h3>Extension: ramp against quality 50 (2,000 held-out images)</h3>
+        <p>Primary endpoint, mean true-class log-probability, ramp minus quality 50: -0.0069 nats, 95% interval [-0.0300, 0.0161]; the target, a lower bound above 0, was missed. <span class="cite">C1</span> The 90% interval [-0.0264, 0.0127] lies inside the equivalence margin of 0.04 nats either way, so H1 is not supported. <span class="cite">C2</span> The rate match held: 22.97 for the ramp against 22.98 for quality 50 (floor 0.99 times quality 50). <span class="cite">C3</span> Mean true-class log-probability was -1.966 nats for the ramp and -1.960 for quality 50. <span class="cite">C4</span></p>
+        <p>Top-1: 1,135 of 2,000 for the ramp against 1,122 of 2,000 for quality 50, a difference of +0.65 points, 95% interval [-0.30, 1.65]; McNemar 55 against 42, p = 0.22. <span class="cite">C5</span> With 97 discordant images (floor 50) the comparison counts as informative, and its verdict is also no gain from shape (90% interval [-0.15, 1.50], margin 2 points). <span class="cite">C6</span> At 2,000 images the smallest top-1 effect detectable at 80% power is 2.17 points, so top-1 here cannot resolve a gain the size of the paper's 0.91 points. <span class="cite">C7</span></p>
+
+        <h3>Sorted winner: chosen on 334 development images, then scored on the 2,000 cohort images (our search, smaller than the paper's)</h3>
+        <p>On the 334 selection images quality 50 got 195 right, and all 8 sorted candidates in the rate band got fewer (182 to 189). The winner got 189: -1.80 points against quality 50 there and -0.25 points on the cohort. <span class="cite">C10</span> On the 2,000 cohort images the winner (s = 2, e = 159) got 1,117 right at rate 23.48; winner minus quality 50 is -0.0295 nats, 95% interval [-0.0538, -0.0053], and -0.25 points top-1, 95% interval [-1.25, 0.75] (McNemar 53 against 58, p = 0.70). <span class="cite">C8</span> Ramp minus winner is +0.0226 nats, 95% interval [0.0068, 0.0390], and +0.90 points top-1 (McNemar 51 against 33, p = 0.063); this pair is not matched in rate, since the winner's cohort rate is 2.2% above quality 50's. <span class="cite">C9</span></p>
+        <div class="setup-note"><h4>Difference in setup from the paper's searched tables</h4><p>The paper reports 48 of 52 sorted tables near rate 22 at least as good as quality 50 and a held-out gain of 0.91 points. This run differs in data (already-compressed hosted images), encoder, weights and search size (8 candidates against 4,000 tables), and it does not separate those causes. <span class="cite">C13</span></p></div>
+
+        <h3>Mechanism check: shuffled ramp (2,000 held-out images)</h3>
+        <p>The ramp's 64 values in shuffled order got 989 of 2,000 right at rate 21.45, 7.38 points below the standard curve interpolated between quality 55 (1,134 of 2,000, rate 21.67) and quality 60 (1,151 of 2,000, rate 20.23); 95% interval [-8.81, -5.92], so the registered prediction (upper bound below 0) holds. The same 64 values lose accuracy when they are not in sorted order. <span class="cite">C11</span></p>
+
+        <h3>Checks on the extension run (separate validator and clean rerun)</h3>
+        <p>A separately written validator passed 78 of 78 checks and rejected 10 of 10 planted corruptions. <span class="cite">C14</span> A clean rerun matched on 124 compared fields with 0 differences, with identical per-image JPEG sizes in 6 of 6 settings; it used the same environment, not a fresh build. <span class="cite">C15</span></p>
+        <h3>Scope of the extension run and what is unrun</h3>
+        <p>One network, one set of weights and the quality 50 operating point on already-compressed ImageNetV2 images. The full development baseline, a fresh environment build, the Flickr rebuild and an ImageNet validation cross-check are unrun. <span class="cite">C16</span></p>
+      </section>
+    </div>
+
+    <section id="bench" class="bench-section wrap" aria-labelledby="bench-title">
+      <p class="label">Application</p>
+      <h2 id="bench-title">Table bench: the 6 tables scored on the 2,000 cohort images</h2>
+      <p class="bench-intro">Pick a table to see its 8 by 8 step grid and what it scored, pick a second table to compare, and export the comparison as a JSON record with its data hash and claim ids.</p>
+      <div id="app" class="bench" hidden></div>
+    </section>
+
+    <section class="more wrap" aria-labelledby="more-title">
+      <h2 id="more-title">Details</h2>
+      <details id="d-application">
+        <summary>What the application does</summary>
+        <p>The bench reads data.json, which the build writes only from results that passed the separate validation and whose file hashes still match. For each of the 6 tables it shows the step grid, top-1 of 2,000 and the compression rate, with the claim ids that state them. Compare shows the registered paired test when one exists for the pair (ramp and quality 50, winner and quality 50, ramp and winner, shuffled ramp and the standard curve). Export writes the two tables, their 64 values, the numbers shown and the provenance; the bundled checker, tools/check_export.py, accepts a record only if every value matches data.json.</p>
+      </details>
+      <details id="d-extension">
+        <summary>Extension: how the ramp was built and tested</summary>
+        <p>Sorting 64 uniform draws and laying them along the zig-zag scan gives tables whose expected profile is a straight line. The ramp is that line, rounded, starting at 2. Its end point was set on the development images as the smallest value that reaches quality 50's compression rate there. The same development slice chose the sorted winner from 8 candidates, scored on 334 of them. Then quality 50, the ramp, the winner, the shuffled ramp and quality 55 and 60 were scored once on the 2,000 cohort images, which had not been opened before.</p>
+      </details>
+      <details id="d-reproduction">
+        <summary>Reproduction: what was replicated</summary>
+        <p>The baseline run on 100 development images checked 4 conditions stated before the run, and all 4 held: 3 of 3 uniform random tables fell below the standard curve, and quality 50 got 63 of 100 right at rate 22.05. The paper's gain for sorted tables over standard JPEG was not resolved at that size, as stated in advance. The paper's advanced searches and its fine-tuning remarks were not reproduced.</p>
+      </details>
+      <details id="d-methods">
+        <summary>Methods and limits</summary>
+        <p>Pillow 12.3.0 JPEG with 4:2:0 subsampling and one custom table for luma and chroma; standard JPEG uses Pillow's quality setting with the IJG tables. Compression rate is raw 24-bit size over JPEG size, totaled over the set. ResNet50 uses the original torchvision ImageNet weights. Intervals come from a class-level bootstrap.</p>
+        <p>Limits: the hosted ImageNetV2 images are already JPEG-compressed, while the paper rebuilt them from the Flickr originals. Our search kept 8 candidates where the paper drew 4,000 tables. The primary endpoint is log-probability and the paper reports top-1. One network, one set of weights, quality 50 only.</p>
+      </details>
+      <details id="d-evidence">
+        <summary>Evidence: every claim with its label</summary>
+        <div id="evidence-list"><p>The claim list appears once the saved results load.</p></div>
+      </details>
+      <details id="d-sources">
+        <summary>Sources and licenses</summary>
+        <ul class="sources">
+          <li>Paper: Li, De Sa and Sampson, "Optimizing JPEG Quantization for Classification Networks", ReCoML 2020, <a href="https://arxiv.org/abs/2003.02874v1">arXiv 2003.02874v1</a> (arXiv non-exclusive distribution license). Quoted here as numbers and short descriptions only.</li>
+          <li>Data: ImageNetV2 MatchedFrequency as hosted at <a href="https://huggingface.co/datasets/vaishaal/ImageNetV2">huggingface.co/datasets/vaishaal/ImageNetV2</a> (MIT tag on the dataset card). No image is shown on this site.</li>
+          <li>Code used: <a href="https://github.com/python-pillow/Pillow">Pillow</a> (MIT-CMU) and <a href="https://github.com/pytorch/vision">torchvision</a> (BSD 3-Clause). Site built with Vite (MIT) and TypeScript (Apache-2.0).</li>
+          <li>Standard tables: ITU-T Recommendation T.81, Annex K, Table K.1, scaled with the IJG libjpeg quality formula.</li>
+          <li>Design review method: <a href="https://heydamir.design/unslop">Unslop</a> by Damir Sokolovsky, CC BY 4.0.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built by Harsh Kashyap.</p>
+      <p>An independent study of "Optimizing JPEG Quantization for Classification Networks"; not affiliated with or endorsed by its authors.</p>
+    </div>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

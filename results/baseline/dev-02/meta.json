@@ -1,0 +1,8 @@
+{
+ "n_images": 100,
+ "n_settings": 18,
+ "prepare_seconds": 0.52,
+ "total_seconds": 193.99,
+ "torch_threads": 10,
+ "torch": "2.15.0"
+}

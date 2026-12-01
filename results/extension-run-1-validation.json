@@ -1,0 +1,666 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "run": "run-1",
+ "inputs": {
+  "results/extension/run-1/scores.npz": "5e2917fc372f15ccec9adde33a2adac77a9740eb532217560e14986c2e68d51d",
+  "results/extension/run-1/settings.jsonl": "a5d8e4d79dbc6c5bc147742ec928e8457f8e0542bc3c9ada4404c3803f215db8",
+  "results/extension/run-1/progress.jsonl": "9388aa546e53985a2cc733de9b9595f12196b6f7009607fa0902a6b2439f3697",
+  "results/extension/run-1/selection.json": "1d87cb53645b654ce7933db09f655030a3f2aa6a20bf3ff5935e0b94b5bb2361",
+  "results/extension/run-1/meta.json": "0f3e03843a7cd516f7ae86878317b46cbd79afe48ae10f6c6c8d6c55b35c2a63",
+  "results/extension/run-1/analysis.json": "df93bafb146ad9f9936bdae3f5c7af872e6560f8d2008a048b9b3003826c6caf",
+  "results/extension-run.json": "4119508323eb8d33e33c7f54d9ba99a1c3bfb6d2419164b12c2cca284406486d",
+  "results/receipts/extension-run-1.json.gz": "202e60d1a8377d9b851a5f18411baf4e932c73eba6d684e717bb221c3828c45d",
+  "results/freeze.json": "7a93dbd5b4a85cab049a5e9fdc7150d023a4e6e6b3e9ab459d8d15334bc37883",
+  "PROTOCOL.md": "8ad5925bb27d19dceecbb7c479a40a3f1ca6e2ad9939722fa891e1020da8bb7e"
+ },
+ "passed": true,
+ "n_checks": 78,
+ "n_checks_ok": 78,
+ "checks": [
+  {
+   "name": "cohort size 2,000",
+   "ok": true,
+   "detail": "n = 2000"
+  },
+  {
+   "name": "label equals class folder for every image",
+   "ok": true,
+   "detail": "0 of 2000 differ"
+  },
+  {
+   "name": "cohort membership and order follow the rule (sorted names, index 2 and 3 of each class)",
+   "ok": true,
+   "detail": "0 of 2000 positions differ"
+  },
+  {
+   "name": "cohort shares no image with the development slice (index 0) or the reserved index 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "every class folder holds 10 images",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "q50: top-1 count matches settings.jsonl",
+   "ok": true,
+   "detail": "recomputed 1122 of 2000, reported 0.561"
+  },
+  {
+   "name": "q50: aggregate rate matches settings.jsonl",
+   "ok": true,
+   "detail": "recomputed 22.983005, reported 22.98300516396463"
+  },
+  {
+   "name": "q50: mean true-class log-probability matches settings.jsonl",
+   "ok": true,
+   "detail": "recomputed -1.9595454, reported -1.959545373916626"
+  },
+  {
+   "name": "q50: log-probabilities finite and at most 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "q50: predictions agree with log-probabilities (correct implies p >= 1/1000; p > 1/2 implies correct)",
+   "ok": true,
+   "detail": "0 and 0 violations of 2000"
+  },
+  {
+   "name": "q50: progress.jsonl agrees with settings.jsonl",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ramp: top-1 count matches settings.jsonl",
+   "ok": true,
+   "detail": "recomputed 1135 of 2000, reported 0.5675"
+  },
+  {
+   "name": "ramp: aggregate rate matches settings.jsonl",
+   "ok": true,
+   "detail": "recomputed 22.973137, reported 22.973137495498403"
+  },
+  {
+   "name": "ramp: mean true-class log-probability matches settings.jsonl",
+   "ok": true,
+   "detail": "recomputed -1.9664278, reported -1.9664276838302612"
+  },
+  {
+   "name": "ramp: log-probabilities finite and at most 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ramp: predictions agree with log-probabilities (correct implies p >= 1/1000; p > 1/2 implies correct)",
+   "ok": true,
+   "detail": "0 and 0 violations of 2000"
+  },
+  {
+   "name": "ramp: progress.jsonl agrees with settings.jsonl",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "winner: top-1 count matches settings.jsonl",
+   "ok": true,
+   "detail": "recomputed 1117 of 2000, reported 0.5585"
+  },
+  {
+   "name": "winner: aggregate rate matches settings.jsonl",
+   "ok": true,
+   "detail": "recomputed 23.482564, reported 23.482564076706144"
+  },
+  {
+   "name": "winner: mean true-class log-probability matches settings.jsonl",
+   "ok": true,
+   "detail": "recomputed -1.9890769, reported -1.9890769720077515"
+  },
+  {
+   "name": "winner: log-probabilities finite and at most 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "winner: predictions agree with log-probabilities (correct implies p >= 1/1000; p > 1/2 implies correct)",
+   "ok": true,
+   "detail": "0 and 0 violations of 2000"
+  },
+  {
+   "name": "winner: progress.jsonl agrees with settings.jsonl",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "shuffled_ramp: top-1 count matches settings.jsonl",
+   "ok": true,
+   "detail": "recomputed 989 of 2000, reported 0.4945"
+  },
+  {
+   "name": "shuffled_ramp: aggregate rate matches settings.jsonl",
+   "ok": true,
+   "detail": "recomputed 21.452163, reported 21.452163448172698"
+  },
+  {
+   "name": "shuffled_ramp: mean true-class log-probability matches settings.jsonl",
+   "ok": true,
+   "detail": "recomputed -2.3864114, reported -2.386411428451538"
+  },
+  {
+   "name": "shuffled_ramp: log-probabilities finite and at most 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "shuffled_ramp: predictions agree with log-probabilities (correct implies p >= 1/1000; p > 1/2 implies correct)",
+   "ok": true,
+   "detail": "0 and 0 violations of 2000"
+  },
+  {
+   "name": "shuffled_ramp: progress.jsonl agrees with settings.jsonl",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "q55: top-1 count matches settings.jsonl",
+   "ok": true,
+   "detail": "recomputed 1134 of 2000, reported 0.567"
+  },
+  {
+   "name": "q55: aggregate rate matches settings.jsonl",
+   "ok": true,
+   "detail": "recomputed 21.666361, reported 21.666361120132265"
+  },
+  {
+   "name": "q55: mean true-class log-probability matches settings.jsonl",
+   "ok": true,
+   "detail": "recomputed -1.9169949, reported -1.9169948101043701"
+  },
+  {
+   "name": "q55: log-probabilities finite and at most 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "q55: predictions agree with log-probabilities (correct implies p >= 1/1000; p > 1/2 implies correct)",
+   "ok": true,
+   "detail": "0 and 0 violations of 2000"
+  },
+  {
+   "name": "q55: progress.jsonl agrees with settings.jsonl",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "q60: top-1 count matches settings.jsonl",
+   "ok": true,
+   "detail": "recomputed 1151 of 2000, reported 0.5755"
+  },
+  {
+   "name": "q60: aggregate rate matches settings.jsonl",
+   "ok": true,
+   "detail": "recomputed 20.231631, reported 20.231631443975942"
+  },
+  {
+   "name": "q60: mean true-class log-probability matches settings.jsonl",
+   "ok": true,
+   "detail": "recomputed -1.8929334, reported -1.8929334878921509"
+  },
+  {
+   "name": "q60: log-probabilities finite and at most 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "q60: predictions agree with log-probabilities (correct implies p >= 1/1000; p > 1/2 implies correct)",
+   "ok": true,
+   "detail": "0 and 0 violations of 2000"
+  },
+  {
+   "name": "q60: progress.jsonl agrees with settings.jsonl",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "meta std_cr_cohort[50] matches the recomputed q50 rate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "meta std_cr_cohort[55] matches the recomputed q55 rate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "meta std_cr_cohort[60] matches the recomputed q60 rate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "meta shuffled-ramp rate matches the recomputed rate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "standard grid is 5 to 95 in steps of 5 with rates falling as quality rises",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bracketing qualities are the adjacent grid pair around the shuffled-ramp rate",
+   "ok": true,
+   "detail": "recomputed [55, 60], reported [55, 60]"
+  },
+  {
+   "name": "rate match: ramp and winner at least 0.99 times quality 50 on the cohort",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ramp table is the rounded line s + (e - s)(k + 1)/65 along the zig-zag path",
+   "ok": true,
+   "detail": "s = 2, e = 135"
+  },
+  {
+   "name": "candidates: 1 to 8 kept within 400 draws, each in the rate band [cr50, 1.05 cr50]",
+   "ok": true,
+   "detail": "8 kept of 59 draws"
+  },
+  {
+   "name": "candidates: s in 1 to 6, e in 110 to 170, values sorted along the zig-zag path and inside [s, e]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "selection counts are whole images out of 334",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "winner is the candidate with the highest selection top-1, ties broken by log-probability",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "shuffled ramp is a permutation of the ramp's 64 values",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tables used in phase B are the selected tables",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary_ramp_vs_q50_logp: mean matches analysis.json and intervals within 0.0025",
+   "ok": true,
+   "detail": "recomputed -0.006882 [-0.029999345720230608, 0.01606685606606402], reported -0.006882334610836205 [-0.0299993457202307, 0.016066856066064002]"
+  },
+  {
+   "name": "ramp_vs_winner_logp: mean matches analysis.json and intervals within 0.0025",
+   "ok": true,
+   "detail": "recomputed 0.022649 [0.006829639312495064, 0.038962751800364015], reported 0.02264917865974092 [0.0068296393124950725, 0.03896275180036387]"
+  },
+  {
+   "name": "winner_vs_q50_logp: mean matches analysis.json and intervals within 0.0025",
+   "ok": true,
+   "detail": "recomputed -0.029532 [-0.05378620672412082, -0.005261033653177385], reported -0.029531513270577125 [-0.05378620672412081, -0.0052610336531775884]"
+  },
+  {
+   "name": "ramp_vs_q50_top1: mean matches analysis.json and intervals within 0.0025",
+   "ok": true,
+   "detail": "recomputed 0.006500 [-0.003, 0.0165], reported 0.00649999999999995 [-0.0030000000000000027, 0.01649999999999996]"
+  },
+  {
+   "name": "ramp_vs_q50_top1: McNemar counts and exact p match",
+   "ok": true,
+   "detail": "55 against 42"
+  },
+  {
+   "name": "winner_vs_q50_top1: mean matches analysis.json and intervals within 0.0025",
+   "ok": true,
+   "detail": "recomputed -0.002500 [-0.0125, 0.0075], reported -0.0025000000000000577 [-0.012500000000000067, 0.007500000000000062]"
+  },
+  {
+   "name": "winner_vs_q50_top1: McNemar counts and exact p match",
+   "ok": true,
+   "detail": "53 against 58"
+  },
+  {
+   "name": "ramp_vs_winner_top1: mean matches analysis.json and intervals within 0.0025",
+   "ok": true,
+   "detail": "recomputed 0.009000 [0.0, 0.018], reported 0.009000000000000008 [0.0, 0.018000000000000016]"
+  },
+  {
+   "name": "ramp_vs_winner_top1: McNemar counts and exact p match",
+   "ok": true,
+   "detail": "51 against 33"
+  },
+  {
+   "name": "mechanism_shuffled_vs_standard_top1: mean matches analysis.json and intervals within 0.0025",
+   "ok": true,
+   "detail": "recomputed -0.073769 [-0.08814968178745242, -0.05916477451817574], reported -0.07376900575203399 [-0.08814968178745237, -0.059164774518175804]"
+  },
+  {
+   "name": "mechanism interpolation weight matches",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "discordant-pair count and floor of 50",
+   "ok": true,
+   "detail": "97"
+  },
+  {
+   "name": "verdict_primary follows the registered outcome rules",
+   "ok": true,
+   "detail": "rules fired: ['no held-out gain from shape']"
+  },
+  {
+   "name": "verdict_top1 follows the registered outcome rules",
+   "ok": true,
+   "detail": "rules fired: ['no held-out gain from shape']"
+  },
+  {
+   "name": "mechanism prediction (95% upper bound below 0) recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "extension-run.json primary endpoint matches the recomputation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dataset archive sha256 matches PROTOCOL.md",
+   "ok": true,
+   "detail": "f0c37fdf925916b19ea1323cd9a2208cdb6959ba2c32eef2a7fc393835c9ca7c"
+  },
+  {
+   "name": "PROTOCOL.md: hash at run time equals the seal and the file today",
+   "ok": true,
+   "detail": "8ad5925bb27d19dc"
+  },
+  {
+   "name": "scripts/run_extension.py: hash at run time equals the seal and the file today",
+   "ok": true,
+   "detail": "317db64f299f75a8"
+  },
+  {
+   "name": "src/pipeline.py: hash at run time equals the seal and the file today",
+   "ok": true,
+   "detail": "e2b99965fc36e754"
+  },
+  {
+   "name": "src/jpegq.py: hash at run time equals the seal and the file today",
+   "ok": true,
+   "detail": "8ae837a6e451eec8"
+  },
+  {
+   "name": "environment/uv.lock: hash at run time equals the seal and the file today",
+   "ok": true,
+   "detail": "614db52b3f0f27a7"
+  },
+  {
+   "name": "runner receipt exit code 0",
+   "ok": true
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: permute the ramp rows against the image list",
+   "rejected": true,
+   "failed_checks": [
+    "ramp: top-1 count matches settings.jsonl",
+    "ramp: predictions agree with log-probabilities (correct implies p >= 1/1000; p > 1/2 implies correct)",
+    "primary_ramp_vs_q50_logp: mean matches analysis.json and intervals within 0.0025",
+    "ramp_vs_winner_logp: mean matches analysis.json and intervals within 0.0025"
+   ],
+   "n_failed": 12
+  },
+  {
+   "name": "reorder: swap two images of different classes in the file and label lists",
+   "rejected": true,
+   "failed_checks": [
+    "cohort membership and order follow the rule (sorted names, index 2 and 3 of each class)",
+    "q50: top-1 count matches settings.jsonl",
+    "q50: predictions agree with log-probabilities (correct implies p >= 1/1000; p > 1/2 implies correct)",
+    "ramp: top-1 count matches settings.jsonl"
+   ],
+   "n_failed": 13
+  },
+  {
+   "name": "score change: +0.5 nats on one ramp log-probability",
+   "rejected": true,
+   "failed_checks": [
+    "ramp: mean true-class log-probability matches settings.jsonl",
+    "ramp: log-probabilities finite and at most 0",
+    "primary_ramp_vs_q50_logp: mean matches analysis.json and intervals within 0.0025",
+    "ramp_vs_winner_logp: mean matches analysis.json and intervals within 0.0025"
+   ],
+   "n_failed": 5
+  },
+  {
+   "name": "score change: one correct quality-50 prediction made wrong",
+   "rejected": true,
+   "failed_checks": [
+    "q50: top-1 count matches settings.jsonl",
+    "q50: predictions agree with log-probabilities (correct implies p >= 1/1000; p > 1/2 implies correct)",
+    "ramp_vs_q50_top1: mean matches analysis.json and intervals within 0.0025",
+    "ramp_vs_q50_top1: McNemar counts and exact p match"
+   ],
+   "n_failed": 7
+  },
+  {
+   "name": "membership change: replace one cohort image with an index-4 image",
+   "rejected": true,
+   "failed_checks": [
+    "cohort membership and order follow the rule (sorted names, index 2 and 3 of each class)"
+   ],
+   "n_failed": 1
+  },
+  {
+   "name": "membership change: drop one image from every array",
+   "rejected": true,
+   "failed_checks": [
+    "cohort size 2,000",
+    "cohort membership and order follow the rule (sorted names, index 2 and 3 of each class)",
+    "q50: top-1 count matches settings.jsonl",
+    "q50: aggregate rate matches settings.jsonl"
+   ],
+   "n_failed": 32
+  },
+  {
+   "name": "label flip: one label moved to the next class",
+   "rejected": true,
+   "failed_checks": [
+    "label equals class folder for every image",
+    "q50: top-1 count matches settings.jsonl",
+    "q50: predictions agree with log-probabilities (correct implies p >= 1/1000; p > 1/2 implies correct)",
+    "winner: top-1 count matches settings.jsonl"
+   ],
+   "n_failed": 14
+  },
+  {
+   "name": "summary change: ramp top-1 in settings.jsonl raised by 1 image",
+   "rejected": true,
+   "failed_checks": [
+    "ramp: top-1 count matches settings.jsonl",
+    "ramp: progress.jsonl agrees with settings.jsonl"
+   ],
+   "n_failed": 2
+  },
+  {
+   "name": "summary change: primary 95% lower bound in analysis.json set above 0",
+   "rejected": true,
+   "failed_checks": [
+    "primary_ramp_vs_q50_logp: mean matches analysis.json and intervals within 0.0025"
+   ],
+   "n_failed": 1
+  },
+  {
+   "name": "selection change: winner replaced by another candidate",
+   "rejected": true,
+   "failed_checks": [
+    "winner is the candidate with the highest selection top-1, ties broken by log-probability",
+    "tables used in phase B are the selected tables"
+   ],
+   "n_failed": 2
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": -0.006882334610836083,
+  "top1_count": {
+   "q50": 1122,
+   "ramp": 1135,
+   "winner": 1117,
+   "shuffled_ramp": 989,
+   "q55": 1134,
+   "q60": 1151
+  },
+  "cr_aggregate": {
+   "q50": 22.98300516396463,
+   "ramp": 22.973137495498403,
+   "winner": 23.482564076706144,
+   "shuffled_ramp": 21.452163448172698,
+   "q55": 21.666361120132265,
+   "q60": 20.231631443975942
+  },
+  "logp_mean": {
+   "q50": -1.959545434516088,
+   "ramp": -1.9664277691269243,
+   "winner": -1.9890769477866652,
+   "shuffled_ramp": -2.386411379099152,
+   "q55": -1.916994888762665,
+   "q60": -1.8929334287811923
+  },
+  "rate_match": {
+   "ramp": true,
+   "winner": true
+  },
+  "winner_shrinkage_points": {
+   "selection": -1.7964071856287425,
+   "cohort": -0.25
+  },
+  "contrasts": {
+   "primary_ramp_vs_q50_logp": {
+    "diff": -0.006882334610836083,
+    "ci95": [
+     -0.029999345720230608,
+     0.01606685606606402
+    ],
+    "ci90": [
+     -0.026422697016776242,
+     0.012682135446226005
+    ]
+   },
+   "ramp_vs_winner_logp": {
+    "diff": 0.022649178659740782,
+    "ci95": [
+     0.006829639312495064,
+     0.038962751800364015
+    ],
+    "ci90": [
+     0.009245481651733408,
+     0.03623816376603539
+    ]
+   },
+   "winner_vs_q50_logp": {
+    "diff": -0.029531513270576862,
+    "ci95": [
+     -0.05378620672412082,
+     -0.005261033653177385
+    ],
+    "ci90": [
+     -0.04985385712244484,
+     -0.009092702989759685
+    ]
+   },
+   "ramp_vs_q50_top1": {
+    "diff": 0.0065,
+    "ci95": [
+     -0.003,
+     0.0165
+    ],
+    "ci90": [
+     -0.0015,
+     0.015
+    ],
+    "mcnemar": {
+     "a_only": 55,
+     "b_only": 42,
+     "p_two_sided": 0.22287765458337627
+    }
+   },
+   "winner_vs_q50_top1": {
+    "diff": -0.0025,
+    "ci95": [
+     -0.0125,
+     0.0075
+    ],
+    "ci90": [
+     -0.011,
+     0.006
+    ],
+    "mcnemar": {
+     "a_only": 53,
+     "b_only": 58,
+     "p_two_sided": 0.7043793154248914
+    }
+   },
+   "ramp_vs_winner_top1": {
+    "diff": 0.009,
+    "ci95": [
+     0.0,
+     0.018
+    ],
+    "ci90": [
+     0.0015,
+     0.0165
+    ],
+    "mcnemar": {
+     "a_only": 51,
+     "b_only": 33,
+     "p_two_sided": 0.06297225703616971
+    }
+   },
+   "mechanism_shuffled_vs_standard_top1": {
+    "diff": -0.07376900575203404,
+    "ci95": [
+     -0.08814968178745242,
+     -0.05916477451817574
+    ],
+    "ci90": [
+     -0.08594865836926179,
+     -0.06139576876614169
+    ]
+   }
+  },
+  "mechanism_weight_hi": 0.1492947943569471,
+  "outcome_rules_fired": {
+   "logp": [
+    "no held-out gain from shape"
+   ],
+   "top1": [
+    "no held-out gain from shape"
+   ]
+  },
+  "primary_target_met": false
+ },
+ "bootstrap": {
+  "unit": "class",
+  "resamples": 10000,
+  "seed": 0,
+  "rng": "numpy default_rng",
+  "method": "percentile",
+  "interval_tolerance_vs_producer": 0.0025
+ },
+ "not_checked": [
+  "ramp end point e = 135 as the smallest rate-matching integer: needs re-encoding the 1,000 development images",
+  "candidate draws reproduce from seed 2026 and the shuffle from seed 7: the protocol does not fix the generator calls",
+  "per-image encoded sizes and log-probabilities themselves: checking them needs re-encoding and re-scoring (the rerun)",
+  "rates of standard qualities other than 50, 55 and 60: only their aggregates were saved"
+ ]
+}

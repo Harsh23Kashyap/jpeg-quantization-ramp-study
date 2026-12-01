@@ -1,0 +1,63 @@
+{
+  "paper": {
+    "title": "Optimizing JPEG Quantization for Classification Networks",
+    "version": "arXiv 2003.02874v1",
+    "url": "https://arxiv.org/abs/2003.02874v1",
+    "pdf_sha256": "d2945ef61641ba826162e0e329f1d1ddac0a2486571ab32f7d03821598f9634a"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Related Work and Motivation (2.1 Q-Table Optimization, 2.2 DeepN-JPEG)",
+    "3 Vision Task (3.1 Constructing a Dataset, 3.2 Tuning Methodology)",
+    "4 Sorted Random Search (4.1 Method, 4.2 Performance)",
+    "5 Bounded Search (5.1 to 5.4)",
+    "6 Evaluation (6.1 Cross Validation, 6.2 Significance of Improvement, 6.3 Efficiency)",
+    "7 Conclusion and Future Work",
+    "Acknowledgments",
+    "References"
+  ],
+  "pages_total": 7,
+  "pages_read": 7,
+  "pages_skimmed": 0,
+  "figures_total": 10,
+  "tables_total": 2,
+  "figures_inspected": [
+    "Figure 2 (page image)",
+    "Figure 3 (page image)",
+    "Figure 4 (page image)",
+    "Figure 5 (page image)",
+    "Figure 6 (page image)",
+    "Figure 7 (page image)",
+    "Figure 8 (page image)",
+    "Figure 9 (page image)",
+    "Figure 10 (page image)",
+    "Table 1 (page image and text)",
+    "Table 2 (page image and text)"
+  ],
+  "figures_not_inspected_as_image": [
+    {"figure": "Figure 1", "reason": "schematic of the JPEG pipeline, not a result; its labels were read from the extracted text"}
+  ],
+  "code": {
+    "repo": "",
+    "commit": "",
+    "license": "",
+    "files_read": [],
+    "note": "No released code found: the PDF text has no repository link and the paper's entry on the author's research page has none. The next stage reimplements the method with Pillow and torchvision."
+  },
+  "excluded": [
+    {"path": "https://github.com/modestyachts/ImageNetV2 (dataset build scripts)", "reason": "only LICENSE and README read; the Flickr re-download path belongs to the data stage"},
+    {"path": "https://github.com/calyxir/calyx (source tree)", "reason": "only LICENSE and README read; the two Calyx candidates failed the feasibility gate"}
+  ],
+  "open_questions": [
+    "Which pretrained ResNet50 weights were used; the paper says only 'ResNet50 as implemented in PyTorch'.",
+    "The target size and resampling filter used to downsize the Flickr originals, and the crop and resize applied before ResNet50, are not given.",
+    "Whether a sampled table replaces both the luminance and the chrominance quantization tables, and which chroma subsampling was used, is not stated.",
+    "The [s, e] ranges used for sorted random search are not given.",
+    "Section 6.1 cites Fig. 7 for the ImageNet cross-check, while the Fig. 9 caption names the ImageNet validation set; the text appears to mean Fig. 9.",
+    "For Table 1, the source pool of the 100 resampled datasets (700 classes with 4 images each) is described only as 'the original ones'.",
+    "The preliminary retraining experiment is reported as positive with no numbers.",
+    "Whether the ImageNetV2 Flickr originals are still downloadable is unchecked."
+  ]
+}

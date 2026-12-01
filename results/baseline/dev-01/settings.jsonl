@@ -1,0 +1,3 @@
+{"kind": "standard", "quality": 10, "index": 0, "n": 334, "top1": 0.3592814371257485, "cr_aggregate": 57.57218512432602, "cr_mean": 60.895111189944735, "seconds": 52.849}
+{"kind": "standard", "quality": 15, "index": 1, "n": 334, "top1": 0.47005988023952094, "cr_aggregate": 45.738872510751705, "cr_mean": 49.13571275232121, "seconds": 76.67}
+{"kind": "standard", "quality": 20, "index": 2, "n": 334, "top1": 0.5029940119760479, "cr_aggregate": 38.771283913811764, "cr_mean": 41.98276569128991, "seconds": 59.944}

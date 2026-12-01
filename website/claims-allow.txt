@@ -1,0 +1,9 @@
+# Structural numbers shown on the site that are not results
+# arXiv identifier 2003.02874v1
+2003
+# ReCoML 2020 workshop year
+2020
+# Pillow version 12.3.0
+12.3
+# CC BY 4.0 license version
+4.0

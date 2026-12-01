@@ -1,0 +1,9 @@
+{
+ "slug": "study-050",
+ "institution": "Cornell University",
+ "area": "machine learning systems: JPEG quantization tables for image classification",
+ "accent": "#278660",
+ "type_pairing": "Baskerville headings / Seravek text and labels / PT Mono table ids and figures",
+ "archetype": "specification sheet split: question, paper result and our finding beside the saved ramp table's step grid, then the paper half beside our half under setting-named headings, then a table bench with table list, step grid and scan playback, evidence sheet, compare picker and export, one six-point rate against top-1 chart, then closed disclosures",
+ "signature": "zig-zag step grid: each quantization table drawn as its 8 by 8 cells shaded by step size, with the JPEG zig-zag scan path threaded through the 64 cells in luma green"
+}

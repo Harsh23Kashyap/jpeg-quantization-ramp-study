@@ -1,0 +1,890 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On 2,000 held-out images, the ramp table minus standard quality 50 in mean true-class log-probability is -0.0069 nats, 95% interval [-0.0300, 0.0161]; the registered target, a lower bound above 0, is missed.",
+   "label": "actual local execution, separately implemented local validation, clean rerun",
+   "display_values": [
+    "2,000",
+    "50",
+    "-0.0069",
+    "95%",
+    "-0.0300",
+    "0.0161",
+    "0"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The 90% interval [-0.0264, 0.0127] lies inside the equivalence margin of plus or minus 0.04 nats, so the registered outcome is \"no held-out gain from shape: ramp equivalent to quality 50\" and H1 is not supported.",
+   "label": "actual local execution, separately implemented local validation, clean rerun",
+   "display_values": [
+    "90%",
+    "-0.0264",
+    "0.0127",
+    "0.04",
+    "50",
+    "H1"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The rate match held: aggregate compression rate 22.97 for the ramp against 22.98 for quality 50 (floor: 0.99 times quality 50).",
+   "label": "actual local execution, separately implemented local validation",
+   "display_values": [
+    "22.97",
+    "22.98",
+    "50",
+    "0.99"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Mean true-class log-probability was -1.966 nats for the ramp and -1.960 for quality 50.",
+   "label": "separately implemented local validation",
+   "display_values": [
+    "-1.966",
+    "-1.960",
+    "50"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Quality 50 got 1,122 of 2,000 images right (top-1) and the ramp got 1,135 of 2,000; ramp minus quality 50 is +0.65 points, 95% interval [-0.30, 1.65], McNemar 55 against 42, p = 0.22.",
+   "label": "actual local execution, separately implemented local validation",
+   "display_values": [
+    "50",
+    "1,122",
+    "2,000",
+    "1,135",
+    "+0.65",
+    "95%",
+    "-0.30",
+    "1.65",
+    "55",
+    "42",
+    "0.22"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "With 97 discordant images (floor 50) the top-1 comparison counts as informative, and its registered verdict is also \"no held-out gain from shape\" (90% interval [-0.15, 1.50], margin plus or minus 2 points).",
+   "label": "actual local execution, separately implemented local validation",
+   "display_values": [
+    "97",
+    "50",
+    "1",
+    "90%",
+    "-0.15",
+    "1.50",
+    "2"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "At 2,000 images the smallest top-1 effect detectable at 80% power is 2.17 points, so the top-1 comparison cannot resolve a gain the size of the paper's 0.91-point held-out gain.",
+   "label": "actual local execution",
+   "display_values": [
+    "2,000",
+    "1",
+    "80%",
+    "2.17",
+    "0.91"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "The sorted table selected on development images (s = 2, e = 159) got 1,117 of 2,000 right at rate 23.48; winner minus quality 50 is -0.0295 nats, 95% interval [-0.0538, -0.0053], and -0.25 points top-1, 95% interval [-1.25, 0.75] (McNemar 53 against 58, p = 0.70).",
+   "label": "actual local execution, separately implemented local validation",
+   "display_values": [
+    "2",
+    "159",
+    "1,117",
+    "2,000",
+    "23.48",
+    "50",
+    "-0.0295",
+    "95%",
+    "-0.0538",
+    "-0.0053",
+    "-0.25",
+    "1",
+    "-1.25",
+    "0.75",
+    "53",
+    "58",
+    "0.70"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "Ramp minus winner is +0.0226 nats, 95% interval [0.0068, 0.0390], and +0.90 points top-1 (McNemar 51 against 33, p = 0.063); this pair is not matched in rate, since the winner's cohort rate is 2.2% above quality 50's.",
+   "label": "actual local execution, separately implemented local validation",
+   "display_values": [
+    "+0.0226",
+    "95%",
+    "0.0068",
+    "0.0390",
+    "+0.90",
+    "1",
+    "51",
+    "33",
+    "0.063",
+    "2.2%",
+    "50"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "On the 334 selection images quality 50 got 195 right and all 8 sorted candidates in the rate band got fewer (182 to 189); the winner got 189, a gain over quality 50 of -1.80 points there and -0.25 points on the cohort.",
+   "label": "actual local execution, separately implemented local validation",
+   "display_values": [
+    "334",
+    "50",
+    "195",
+    "8",
+    "182",
+    "189",
+    "-1.80",
+    "-0.25"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "The ramp's 64 values in shuffled order got 989 of 2,000 right at rate 21.45, 7.38 points below the standard curve interpolated between quality 55 (1,134 of 2,000, rate 21.67) and quality 60 (1,151 of 2,000, rate 20.23); 95% interval [-8.81, -5.92], so the registered prediction (upper bound below 0) holds.",
+   "label": "actual local execution, separately implemented local validation",
+   "display_values": [
+    "64",
+    "989",
+    "2,000",
+    "21.45",
+    "7.38",
+    "55",
+    "1,134",
+    "21.67",
+    "60",
+    "1,151",
+    "20.23",
+    "95%",
+    "-8.81",
+    "-5.92",
+    "0"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "On 100 development images the reimplemented baseline was within tolerance on 4 of 4 conditions stated before the run: 3 of 3 uniform random tables fell below the standard curve, and quality 50 got 63 of 100 right at rate 22.05.",
+   "label": "actual local execution",
+   "display_values": [
+    "100",
+    "4",
+    "3",
+    "50",
+    "63",
+    "22.05"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "The paper reports that 48 of 52 sorted tables near rate 22 were at least as good as quality 50 (Fig. 3) and a held-out gain of 0.91 points for one sorted table (Table 1); this run differs in data (already-compressed hosted images), encoder, weights and search size (8 candidates against 4,000 tables) and does not separate those causes.",
+   "label": "authored diagnostic",
+   "display_values": [
+    "48",
+    "52",
+    "22",
+    "50",
+    "3",
+    "0.91",
+    "1",
+    "8",
+    "4,000"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "A separately implemented validator passed 78 of 78 checks and rejected 10 of 10 planted corruptions.",
+   "label": "separately implemented local validation",
+   "display_values": [
+    "78",
+    "10"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "A clean rerun matched on 124 compared fields with 0 differences, with identical per-image JPEG sizes in 6 of 6 settings; it used the same environment, not a fresh build.",
+   "label": "clean rerun",
+   "display_values": [
+    "124",
+    "0",
+    "6"
+   ]
+  },
+  {
+   "id": "C16",
+   "text": "The result covers one network, one set of weights and the quality-50 operating point on already-compressed ImageNetV2 images; the full development baseline, a fresh environment build, the Flickr rebuild and an ImageNet validation cross-check are unrun.",
+   "label": "unrun",
+   "display_values": [
+    "50"
+   ]
+  }
+ ],
+ "settings": [
+  {
+   "id": "q50",
+   "label": "Standard quality 50",
+   "role": "control",
+   "n": 2000,
+   "top1_count": 1122,
+   "cr_aggregate": 22.98300516396463,
+   "table": [
+    16,
+    11,
+    10,
+    16,
+    24,
+    40,
+    51,
+    61,
+    12,
+    12,
+    14,
+    19,
+    26,
+    58,
+    60,
+    55,
+    14,
+    13,
+    16,
+    24,
+    40,
+    57,
+    69,
+    56,
+    14,
+    17,
+    22,
+    29,
+    51,
+    87,
+    80,
+    62,
+    18,
+    22,
+    37,
+    56,
+    68,
+    109,
+    103,
+    77,
+    24,
+    35,
+    55,
+    64,
+    81,
+    104,
+    113,
+    92,
+    49,
+    64,
+    78,
+    87,
+    103,
+    121,
+    120,
+    101,
+    72,
+    92,
+    95,
+    98,
+    112,
+    100,
+    103,
+    99
+   ],
+   "table_source": "IJG scaling of Annex K luma at quality 50",
+   "shown": {
+    "top1": "1,122",
+    "n": "2,000",
+    "rate": "22.98",
+    "logp": "-1.960"
+   },
+   "claims": [
+    "C3",
+    "C4",
+    "C5"
+   ],
+   "logp_mean": -1.959545434516088
+  },
+  {
+   "id": "ramp",
+   "label": "Ramp",
+   "role": "extension",
+   "n": 2000,
+   "top1_count": 1135,
+   "cr_aggregate": 22.973137495498403,
+   "table": [
+    4,
+    6,
+    14,
+    16,
+    33,
+    35,
+    59,
+    61,
+    8,
+    12,
+    18,
+    31,
+    37,
+    57,
+    63,
+    90,
+    10,
+    20,
+    29,
+    39,
+    55,
+    65,
+    88,
+    92,
+    22,
+    27,
+    41,
+    53,
+    67,
+    86,
+    94,
+    112,
+    25,
+    43,
+    51,
+    70,
+    84,
+    96,
+    110,
+    115,
+    45,
+    49,
+    72,
+    82,
+    98,
+    108,
+    117,
+    127,
+    47,
+    74,
+    80,
+    100,
+    106,
+    119,
+    125,
+    129,
+    76,
+    78,
+    102,
+    104,
+    121,
+    123,
+    131,
+    133
+   ],
+   "table_source": "run settings.jsonl",
+   "shown": {
+    "top1": "1,135",
+    "n": "2,000",
+    "rate": "22.97",
+    "logp": "-1.966"
+   },
+   "claims": [
+    "C3",
+    "C4",
+    "C5"
+   ],
+   "logp_mean": -1.9664277691269243
+  },
+  {
+   "id": "winner",
+   "label": "Sorted winner",
+   "role": "selected on development images",
+   "n": 2000,
+   "top1_count": 1117,
+   "cr_aggregate": 23.482564076706144,
+   "table": [
+    3,
+    9,
+    12,
+    15,
+    37,
+    38,
+    67,
+    68,
+    9,
+    12,
+    18,
+    34,
+    44,
+    65,
+    69,
+    97,
+    9,
+    18,
+    33,
+    45,
+    64,
+    69,
+    94,
+    100,
+    20,
+    23,
+    57,
+    64,
+    75,
+    92,
+    103,
+    123,
+    21,
+    58,
+    62,
+    77,
+    88,
+    104,
+    120,
+    124,
+    60,
+    62,
+    79,
+    83,
+    106,
+    118,
+    127,
+    146,
+    61,
+    79,
+    82,
+    107,
+    118,
+    128,
+    140,
+    151,
+    81,
+    82,
+    108,
+    111,
+    129,
+    134,
+    153,
+    159
+   ],
+   "table_source": "run settings.jsonl",
+   "shown": {
+    "top1": "1,117",
+    "n": "2,000",
+    "rate": "23.48"
+   },
+   "claims": [
+    "C8"
+   ]
+  },
+  {
+   "id": "shuffled_ramp",
+   "label": "Shuffled ramp",
+   "role": "mechanism check",
+   "n": 2000,
+   "top1_count": 989,
+   "cr_aggregate": 21.452163448172698,
+   "table": [
+    10,
+    53,
+    125,
+    18,
+    70,
+    119,
+    74,
+    37,
+    4,
+    78,
+    59,
+    33,
+    108,
+    123,
+    25,
+    88,
+    39,
+    22,
+    63,
+    72,
+    115,
+    80,
+    41,
+    55,
+    67,
+    133,
+    100,
+    84,
+    76,
+    6,
+    96,
+    12,
+    16,
+    45,
+    98,
+    117,
+    57,
+    131,
+    127,
+    20,
+    29,
+    102,
+    104,
+    129,
+    8,
+    61,
+    43,
+    94,
+    90,
+    86,
+    110,
+    47,
+    92,
+    106,
+    27,
+    35,
+    82,
+    14,
+    112,
+    51,
+    121,
+    65,
+    49,
+    31
+   ],
+   "table_source": "run settings.jsonl",
+   "shown": {
+    "top1": "989",
+    "n": "2,000",
+    "rate": "21.45"
+   },
+   "claims": [
+    "C11"
+   ]
+  },
+  {
+   "id": "q55",
+   "label": "Standard quality 55",
+   "role": "standard curve",
+   "n": 2000,
+   "top1_count": 1134,
+   "cr_aggregate": 21.666361120132265,
+   "table": [
+    14,
+    10,
+    9,
+    14,
+    22,
+    36,
+    46,
+    55,
+    11,
+    11,
+    13,
+    17,
+    23,
+    52,
+    54,
+    50,
+    13,
+    12,
+    14,
+    22,
+    36,
+    51,
+    62,
+    50,
+    13,
+    15,
+    20,
+    26,
+    46,
+    78,
+    72,
+    56,
+    16,
+    20,
+    33,
+    50,
+    61,
+    98,
+    93,
+    69,
+    22,
+    32,
+    50,
+    58,
+    73,
+    94,
+    102,
+    83,
+    44,
+    58,
+    70,
+    78,
+    93,
+    109,
+    108,
+    91,
+    65,
+    83,
+    86,
+    88,
+    101,
+    90,
+    93,
+    89
+   ],
+   "table_source": "IJG scaling of Annex K luma at quality 55",
+   "shown": {
+    "top1": "1,134",
+    "n": "2,000",
+    "rate": "21.67"
+   },
+   "claims": [
+    "C11"
+   ]
+  },
+  {
+   "id": "q60",
+   "label": "Standard quality 60",
+   "role": "standard curve",
+   "n": 2000,
+   "top1_count": 1151,
+   "cr_aggregate": 20.231631443975942,
+   "table": [
+    13,
+    9,
+    8,
+    13,
+    19,
+    32,
+    41,
+    49,
+    10,
+    10,
+    11,
+    15,
+    21,
+    46,
+    48,
+    44,
+    11,
+    10,
+    13,
+    19,
+    32,
+    46,
+    55,
+    45,
+    11,
+    14,
+    18,
+    23,
+    41,
+    70,
+    64,
+    50,
+    14,
+    18,
+    30,
+    45,
+    54,
+    87,
+    82,
+    62,
+    19,
+    28,
+    44,
+    51,
+    65,
+    83,
+    90,
+    74,
+    39,
+    51,
+    62,
+    70,
+    82,
+    97,
+    96,
+    81,
+    58,
+    74,
+    76,
+    78,
+    90,
+    80,
+    82,
+    79
+   ],
+   "table_source": "IJG scaling of Annex K luma at quality 60",
+   "shown": {
+    "top1": "1,151",
+    "n": "2,000",
+    "rate": "20.23"
+   },
+   "claims": [
+    "C11"
+   ]
+  }
+ ],
+ "comparisons": [
+  {
+   "a": "ramp",
+   "b": "q50",
+   "claims": [
+    "C1",
+    "C5"
+   ],
+   "logp": {
+    "diff": -0.006882334610836205,
+    "ci95": [
+     -0.0299993457202307,
+     0.016066856066064002
+    ]
+   },
+   "top1": {
+    "diff": 0.00649999999999995,
+    "mcnemar": {
+     "a_only": 55,
+     "b_only": 42,
+     "p_two_sided": 0.22287765458337627
+    },
+    "ci95": [
+     -0.0030000000000000027,
+     0.01649999999999996
+    ]
+   },
+   "shown": {
+    "logp_diff": "-0.0069",
+    "logp_ci": [
+     "-0.0300",
+     "0.0161"
+    ],
+    "top1_diff": "+0.65",
+    "a_only": "55",
+    "b_only": "42",
+    "p": "0.22",
+    "top1_ci": [
+     "-0.30",
+     "1.65"
+    ]
+   }
+  },
+  {
+   "a": "winner",
+   "b": "q50",
+   "claims": [
+    "C8"
+   ],
+   "logp": {
+    "diff": -0.029531513270577125,
+    "ci95": [
+     -0.05378620672412081,
+     -0.0052610336531775884
+    ]
+   },
+   "top1": {
+    "diff": -0.0025000000000000577,
+    "mcnemar": {
+     "a_only": 53,
+     "b_only": 58,
+     "p_two_sided": 0.7043793154248914
+    },
+    "ci95": [
+     -0.012500000000000067,
+     0.007500000000000062
+    ]
+   },
+   "shown": {
+    "logp_diff": "-0.0295",
+    "logp_ci": [
+     "-0.0538",
+     "-0.0053"
+    ],
+    "top1_diff": "-0.25",
+    "a_only": "53",
+    "b_only": "58",
+    "p": "0.70",
+    "top1_ci": [
+     "-1.25",
+     "0.75"
+    ]
+   }
+  },
+  {
+   "a": "ramp",
+   "b": "winner",
+   "claims": [
+    "C9"
+   ],
+   "logp": {
+    "diff": 0.02264917865974092,
+    "ci95": [
+     0.0068296393124950725,
+     0.03896275180036387
+    ]
+   },
+   "top1": {
+    "diff": 0.009000000000000008,
+    "mcnemar": {
+     "a_only": 51,
+     "b_only": 33,
+     "p_two_sided": 0.06297225703616971
+    }
+   },
+   "shown": {
+    "logp_diff": "+0.0226",
+    "logp_ci": [
+     "0.0068",
+     "0.0390"
+    ],
+    "top1_diff": "+0.90",
+    "a_only": "51",
+    "b_only": "33",
+    "p": "0.063"
+   }
+  }
+ ],
+ "mechanism": {
+  "a": "shuffled_ramp",
+  "against": [
+   "q55",
+   "q60"
+  ],
+  "claims": [
+   "C11"
+  ],
+  "diff": -0.07376900575203399,
+  "ci95": [
+   -0.08814968178745237,
+   -0.059164774518175804
+  ],
+  "shown": {
+   "below": "7.38",
+   "ci": [
+    "-8.81",
+    "-5.92"
+   ]
+  }
+ },
+ "verdict": {
+  "primary": "no held-out gain from shape: ramp equivalent to quality 50",
+  "top1": "no held-out gain from shape: ramp equivalent to quality 50",
+  "claims": [
+   "C2",
+   "C6"
+  ]
+ },
+ "data_sha256": "0318b4253cd13ec4d4982500d8dbf0fc1e81b3c7a946433d8031eb5976bd7315"
+}
