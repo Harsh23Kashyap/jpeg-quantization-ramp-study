@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "state": "local_review_complete_publication_pending",
+  "state": "hosted_review_complete",
   "build": {
     "vite_static_build": "passed using the checked-in public/data.json",
     "full_data_build": "blocked",
@@ -29,7 +29,13 @@
   },
   "axe": {
     "wcag_21_a_aa_violations": 0,
-    "states": ["desktop light", "phone light", "desktop dark", "phone 200 percent text", "phone 404"],
+    "states": [
+      "desktop light",
+      "phone light",
+      "desktop dark",
+      "phone 200 percent text",
+      "phone 404"
+    ],
     "incomplete": [
       {
         "state": "main study page",
@@ -41,13 +47,13 @@
   },
   "lighthouse": {
     "version": "13.9.1",
-    "run_type": "one local lab run per device; no field data",
+    "run_type": "one hosted lab run per device; no field data",
     "desktop": {
       "performance": 100,
       "accessibility": 100,
       "best_practices": 100,
       "seo": 100,
-      "lcp_seconds": 0.334,
+      "lcp_seconds": 0.506,
       "cls": 0.003,
       "tbt_ms": 0
     },
@@ -56,9 +62,9 @@
       "accessibility": 100,
       "best_practices": 100,
       "seo": 100,
-      "lcp_seconds": 0.902,
-      "cls": 0,
-      "tbt_ms": 0
+      "lcp_seconds": 0.93,
+      "cls": 0.0,
+      "tbt_ms": 25
     }
   },
   "404": {
@@ -71,5 +77,17 @@
     "macOS VoiceOver review",
     "OS-level reduced-motion review",
     "visual review of 15 axe incomplete SVG contrast nodes"
-  ]
+  ],
+  "hosted_publication": {
+    "head": "a3b197faab18d8c796d1e5e24964b68ceec8b057",
+    "workflow_run": 52844582034,
+    "artifact_id": 18279341789,
+    "served_files": 6,
+    "artifact_local_hosted_byte_matches": 6,
+    "browser_checks_passed": 17,
+    "browser_checks_failed": 0,
+    "nested_404_http_status": 404,
+    "favicon_http_status": 200,
+    "main_page_noindex": false
+  }
 }
