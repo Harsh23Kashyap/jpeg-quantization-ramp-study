@@ -2,6 +2,11 @@
 
 An independent study of one idea in Li, De Sa and Sampson, "Optimizing JPEG Quantization for Classification Networks" (ReCoML 2020, arXiv 2003.02874v1). The authors released no code, so every part of this study is a reimplementation.
 
+## Project links
+
+- [Live study website](https://harsh23kashyap.github.io/jpeg-quantization-ramp-study/)
+- [GitHub repository](https://github.com/Harsh23Kashyap/jpeg-quantization-ramp-study)
+
 ## Question
 
 The paper finds that random quantization tables, sorted so the step sizes grow along the zig-zag path, beat standard JPEG for ResNet50 at the same compression rate. This study asks whether one fixed table with the average shape of those sorted tables, a straight ramp along the zig-zag path, also beats standard JPEG quality 50 on held-out images. The plan was registered and sealed before the run (PROTOCOL.md, results/freeze.json), with no amendments.

@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-31",
+  "state": "local_review_complete_publication_pending",
+  "build": {
+    "vite_static_build": "passed using the checked-in public/data.json",
+    "full_data_build": "blocked",
+    "missing_files": [
+      "results/extension-run.json",
+      "results/receipts/extension-run-1.json.gz"
+    ],
+    "research_data_changed": false
+  },
+  "browser": {
+    "checks_passed": 17,
+    "checks_failed": 0,
+    "coverage": [
+      "all six quantization-table choices",
+      "registered and unregistered comparison states",
+      "scan playback and pause",
+      "methods and evidence disclosures",
+      "comparison JSON export",
+      "phone and tablet at 200 percent text",
+      "dark mode",
+      "reduced motion",
+      "first-tab skip-link focus",
+      "browser console and page errors"
+    ],
+    "export_validator": "passed"
+  },
+  "axe": {
+    "wcag_21_a_aa_violations": 0,
+    "states": ["desktop light", "phone light", "desktop dark", "phone 200 percent text", "phone 404"],
+    "incomplete": [
+      {
+        "state": "main study page",
+        "rule": "color-contrast",
+        "nodes": 15,
+        "reason": "SVG chart labels need manual visual review"
+      }
+    ]
+  },
+  "lighthouse": {
+    "version": "13.9.1",
+    "run_type": "one local lab run per device; no field data",
+    "desktop": {
+      "performance": 100,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 100,
+      "lcp_seconds": 0.334,
+      "cls": 0.003,
+      "tbt_ms": 0
+    },
+    "mobile": {
+      "performance": 100,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 100,
+      "lcp_seconds": 0.902,
+      "cls": 0,
+      "tbt_ms": 0
+    }
+  },
+  "404": {
+    "status": 404,
+    "favicon_status": 200,
+    "skip_link_first_tab": true,
+    "horizontal_overflow_at_390px": false
+  },
+  "manual_work_remaining": [
+    "macOS VoiceOver review",
+    "OS-level reduced-motion review",
+    "visual review of 15 axe incomplete SVG contrast nodes"
+  ]
+}

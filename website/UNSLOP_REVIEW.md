@@ -50,3 +50,7 @@ A plain-language pass over the site copy (index.html and the strings in src/main
 ## Not checked
 
 A VoiceOver or NVDA session and a usability study with people (listed as unverified in qa/qa-report.json). The dark-mode screenshot was not opened; axe on desktop dark and the declared palette contrast check pass.
+
+## 31 December 2026 review
+
+The first screen, quantization grid and table bench still follow the project spec. Fresh checks covered five responsive/text states, dark mode, reduced motion and all bench controls. A missing favicon request was fixed with a small grid mark from the study's own visual language. The landing page's `noindex` tag was removed, and the 404 gained the same icon and a keyboard skip link. The copy pass kept the research language and its qualifications. See `UI-REVIEW.md`, `COPY_REVIEW.md` and `qa/ui-review-2026-12-31.json` for the current checks.
