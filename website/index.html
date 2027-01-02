@@ -20,8 +20,11 @@
   <main id="main">
     <section class="lead wrap" aria-labelledby="question">
       <div class="lead-text">
-        <p class="label">Question</p>
-        <h1 id="question">Is the gain from sorted JPEG tables explained by their average shape?</h1>
+        <h1 id="question">Can a simple JPEG table improve classification?</h1>
+        <p>On <strong>2,000 held-out images</strong> at nearly identical compression rates, the ramp table and standard JPEG quality 50 fell within the preset equivalence margin for the classifier’s true-class log-probability.</p>
+        <p class="actions"><a class="button" href="#bench">Compare the saved JPEG tables</a> <a class="text-link" href="#study">Read the results</a></p>
+        <details>
+          <summary>See the paper comparison, measured difference and rates</summary>
         <div class="lead-block">
           <h2 class="setting">What the paper showed (ResNet50, ImageNetV2 rebuilt from Flickr originals)</h2>
           <p>Quantization tables whose 64 step sizes are drawn at random and sorted along the zig-zag scan did better for a classifier than standard JPEG at the same file size. Near compression rate 22, 48 of 52 sorted tables were at least as good as quality 50 (Fig. 3), and one sorted table gained 0.91 points of top-1 on held-out images (Table 1).</p>
@@ -31,7 +34,7 @@
           <p>We replaced the search with one fixed table: a straight ramp along the zig-zag scan, the average shape of a sorted table. Against quality 50 at the same rate, the ramp's mean true-class log-probability differed by <span class="num">-0.0069</span> nats, 95% interval [-0.0300, 0.0161]. The registered target, a lower bound above 0, was missed; the registered outcome is no gain from shape, the ramp equivalent to quality 50.</p>
           <p class="control">Control: standard quality 50 got <span class="num">1,122 of 2,000</span> images right (top-1) at rate 22.98. The ramp got <span class="num">1,135 of 2,000</span> at rate 22.97.</p>
         </div>
-        <p class="actions"><a class="button" href="#bench">Open the table bench</a> <a class="text-link" href="#study">Read our results</a></p>
+        </details>
       </div>
       <figure class="lead-figure" aria-labelledby="hero-caption">
         <div id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</div>
@@ -86,7 +89,7 @@
       </section>
     </div>
 
-    <section id="bench" class="bench-section wrap" aria-labelledby="bench-title">
+    <section id="bench" class="bench-section wrap" aria-labelledby="bench-title" tabindex="-1">
       <p class="label">Application</p>
       <h2 id="bench-title">Table bench: the 6 tables scored on the 2,000 cohort images</h2>
       <p class="bench-intro">Pick a table to see its 8 by 8 step grid and what it scored, pick a second table to compare, and export the comparison as a JSON record with its data hash and claim ids.</p>
