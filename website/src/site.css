@@ -45,7 +45,7 @@ p { margin: 0 0 16px; max-width: 68ch; }
 .wordmark { font: 400 1.25rem/1.3 var(--font-head); margin: 0; }
 .masthead-meta { font-size: 0.875rem; color: var(--ink-3); margin: 0; }
 
-.lead { display: grid; gap: 48px; padding-block: 64px; }
+.lead { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; padding-block: 64px; }
 @media (min-width: 60rem) { .lead { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; } }
 .lead-block { margin-bottom: 24px; }
 h2.setting { font: 500 1rem/1.4 var(--font-text); color: var(--ink-2); margin: 0 0 4px; }
@@ -159,3 +159,7 @@ details > p:last-child, details > ul:last-child, details > div:last-child { marg
 
 /* Wide screens have room for whole words; automatic hyphenation stays on for phones and enlarged text. */
 @media (min-width: 64rem) { p, li, dd, td, th { hyphens: manual; } }
+
+.lead-text { min-inline-size: 0; overflow-wrap: anywhere; }
+
+.lead h1 { overflow-wrap: anywhere; }
